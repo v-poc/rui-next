@@ -45,13 +45,20 @@ $ pnpm run build-lib
 [`Library Mode`](https://vitejs.dev/guide/build.html#library-mode) output info
 
 ```
-vite v7.3.8 building client environment for production...
-✓ 179 modules transformed.
-dist/rui-next.css      38.70 kB │ gzip:  7.67 kB
-dist/rui-next.es.js   229.02 kB │ gzip: 67.65 kB
-dist/rui-next.umd.js  148.16 kB │ gzip: 55.25 kB
+vite v8.4.6 building client environment for es...
+✓ 169 modules transformed.
+computing gzip size...
+dist/rui-next.css     39.22 kB │ gzip:  7.56 kB
+dist/rui-next.es.js  183.94 kB │ gzip: 56.66 kB
 
-✓ built in 524ms
+✓ built in 245ms
+vite v8.4.6 building client environment for umd...
+✓ 174 modules transformed.
+computing gzip size...
+dist/rui-next.css      39.22 kB │ gzip:  7.56 kB
+dist/rui-next.umd.js  139.05 kB │ gzip: 50.51 kB
+
+✓ built in 199ms
 ```
 
 Build documentation (docs+demos)
