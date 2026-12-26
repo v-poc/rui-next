@@ -2,7 +2,6 @@ allowBuilds:
   '@parcel/watcher': true
   core-js: true
   esbuild: true
-onlyBuiltDependencies:
-  - core-js
-  - esbuild
-  - less
+permissions:
+  '@rspress/core':
+    skills: [rspress-best-practices, rspress-docs-generator]

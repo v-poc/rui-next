@@ -1,20 +1,67 @@
-import * as path from "path";
-import { defineConfig } from "rspress/config";
+import { readFileSync } from "node:fs";
+import * as path from "node:path";
+import { defineConfig } from "@rspress/core";
 import { pluginLess } from "@rsbuild/plugin-less";
 import { pluginPreview } from "@rspress/plugin-preview";
 // import * as pkg from "./package.json";
 
+// Rspress 2.2's @rspress/plugin-preview only handles fenced code blocks,
+// while the docs still use `<code src="./demo/Example.tsx" />`.
+// Convert that legacy JSX node into a `tsx` code node so pluginPreview can
+// generate the live preview without touching any of the 54 MDX files.
+function remarkLegacyCodeSrc() {
+  return (tree: any, vfile: any) => {
+    const docDir = path.dirname(vfile?.path || vfile?.history?.[0] || "");
+    const visit = (node: any) => {
+      if (!node || typeof node !== "object") return;
+      if (
+        (node.type === "mdxJsxFlowElement" || node.type === "mdxJsxTextElement") &&
+        node.name === "code"
+      ) {
+        const src = node.attributes?.find(
+          (attr: any) => attr.type === "mdxJsxAttribute" && attr.name === "src",
+        )?.value;
+        if (typeof src === "string") {
+          const abs = path.resolve(docDir, src);
+          const demoDir = path.dirname(abs);
+          const ext = path.extname(src).slice(1);
+          // pluginPreview writes the demo into node_modules/.rspress/virtual-demo,
+          // so relative imports in the demo must be resolved against its real dir.
+          const code = readFileSync(abs, "utf8").replace(
+            /((?:from|import)\s*["'])(\.[^"']+)(["'])/g,
+            (_m, pre: string, spec: string, post: string) =>
+              `${pre}${path.resolve(demoDir, spec)}${post}`,
+          );
+          node.type = "code";
+          node.lang = ext === "tsx" || ext === "jsx" ? ext : "tsx";
+          node.meta = "preview";
+          node.value = code;
+          delete node.name;
+          delete node.attributes;
+          delete node.children;
+        }
+      }
+      if (Array.isArray(node.children)) {
+        for (const child of node.children) visit(child);
+      }
+    };
+    visit(tree);
+  };
+}
+
 export default defineConfig({
-  root: path.join(__dirname, "src"),
+  root: path.join(import.meta.dirname, "src"),
   base: "/rui-next/",
   title: "RUI.next",
   description: "Mobile web UI components based on React and Vite 8",
   outDir: "dist/docs",
   markdown: {
-    mdxRs: false,
     defaultWrapCode: true,
+    remarkPlugins: [remarkLegacyCodeSrc],
   },
-  builderPlugins: [pluginLess()],
+  builderConfig: {
+    plugins: [pluginLess()],
+  },
   plugins: [pluginPreview()],
   themeConfig: {
     socialLinks: [
@@ -337,4 +384,6 @@ export default defineConfig({
     // },
   },
   ssg: false,
+  // SSG-MD (llms.txt) bundles react-render-to-markdown@19 against React 18 here.
+  llms: false,
 });

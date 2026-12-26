@@ -1,6 +1,6 @@
 {
   "name": "rui-next",
-  "version": "0.50.0",
+  "version": "0.50.1",
   "description": "Mobile web UI components based on React hooks and Vite",
   "keywords": [
     "react",
@@ -61,14 +61,14 @@
     "v-qr-code-next": "^0.2.8"
   },
   "devDependencies": {
-    "@rsbuild/plugin-less": "1.6.4",
-    "@rspress/plugin-preview": "2.0.0-beta.4",
+    "@rsbuild/plugin-less": "^2.2.1",
+    "@rspress/core": "^2.2.1",
+    "@rspress/plugin-preview": "^2.2.1",
     "@types/node": "^22.19.7",
     "@types/react": "^18.3.27",
     "@types/react-dom": "^18.3.7",
     "classnames": "^2.5.1",
     "less": "^4.9.1",
-    "rspress": "2.0.0-beta.4",
     "typescript": "^7.1.2",
     "vite": "^8.4.6"
   },
