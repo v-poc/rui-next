@@ -53,7 +53,7 @@
   },
   "scripts": {
     "start": "rspress dev --port 5173",
-    "build-lib": "vite build --config vite.config.ts --mode es && vite build --config vite.config.ts --mode umd",
+    "build-lib": "vite build --config vite.config.mts --mode es && vite build --config vite.config.mts --mode umd",
     "build-docs": "rspress build",
     "preview": "rspress preview"
   },
