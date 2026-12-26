@@ -1,3 +1,7 @@
+# 0.50.0 (2026-12-25)
+
+Updated to upgrade to `vite@8.4.6`.
+
 # 0.49.12 (2026-08-08)
 
 Fix: pin vite version to v7.3.6 for library mode.
